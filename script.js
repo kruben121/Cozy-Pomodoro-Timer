@@ -4,6 +4,9 @@ const startBtn = document.getElementById("start-btn");
 const pauseBtn = document.getElementById("pause-btn");
 const resetBtn = document.getElementById("reset-btn");
 
+const completeSound = new Audio("sounds/complete.mp3");
+completeSound.volume = 0.3;
+
 let selectedMinutes = 25;
 let remainingTime = selectedMinutes * 60;
 let timerInterval = null;
@@ -46,8 +49,12 @@ function startTimer() {
         updateDisplay();
 
         if (remainingTime === 0) {
-            clearInterval(timerInterval);
-            timerInterval = null;
+            pauseTimer();
+
+            completeSound.currentTime = 0;
+            completeSound.play().catch(error => {
+                console.log("Unable to play sound:", error);
+            });
         }
     }, 1000);
 }
