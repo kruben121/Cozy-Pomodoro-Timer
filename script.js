@@ -1,0 +1,54 @@
+const durationButtons = document.querySelectorAll(".duration-btn");
+const timerDisplay = document.getElementById("timer-display");
+const startBtn = document.getElementById("start-btn");
+const pauseBtn = document.getElementById("pause-btn");
+const resetBtn = document.getElementById("reset-btn");
+
+let selectedMinutes = 25;
+let remainingTime = selectedMinutes * 60;
+let timerInterval = null;
+
+function updateDisplay () {
+    const minutes = Math.floor(remainingTime / 60);
+    const seconds = remainingTime % 60;
+
+    timerDisplay.textContent = 
+    `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+}
+
+durationButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        clearInterval(timerInterval);
+        timerInterval = null;
+
+        selectedMinutes = Number(button.dataset.minutes);
+        remainingTime = selectedMinutes * 60;
+
+        durationButtons.forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        updateDisplay();
+    });
+});
+
+function startTimer() {
+    if (timerInterval !== null || remainingTime === 0) {
+        return;
+    }
+
+    timerInterval = setInterval (() => {
+        remainingTime--;
+
+        updateDisplay();
+
+        if (remainingTime === 0) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+        }
+    }, 1000);
+}
+
+startBtn.addEventListener("click", startTimer);

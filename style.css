@@ -67,7 +67,7 @@ button:hover {
     background-color: #efd1ad;
 }
 
-.duration-buttons.active,
+.duration-btn.active,
 #start-btn {
     background-color: var(--green);
     border-color: #8f9c70;
