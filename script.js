@@ -34,6 +34,7 @@ durationButtons.forEach(button => {
     });
 });
 
+//Start timer
 function startTimer() {
     if (timerInterval !== null || remainingTime === 0) {
         return;
@@ -51,4 +52,21 @@ function startTimer() {
     }, 1000);
 }
 
+//Pause timer
+function pauseTimer() {
+    clearInterval(timerInterval);
+    timerInterval = null;
+}
+
+//Reset timer
+function resetTimer() {
+    pauseTimer();
+    remainingTime = selectedMinutes * 60;
+    updateDisplay();
+}
+
 startBtn.addEventListener("click", startTimer);
+pauseBtn.addEventListener("click", pauseTimer);
+resetBtn.addEventListener("click", resetTimer);
+
+updateDisplay();
